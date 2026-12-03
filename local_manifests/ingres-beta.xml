@@ -26,9 +26,6 @@
   <project name="android_kernel_xiaomi_sm8450-devicetrees" path="kernel/xiaomi/sm8450-devicetrees" remote="devnoob" revision="beta/90hz" clone-depth="1" />
 
   <!-- Add-on packages: GameKeys, LED, Dolby Lunaris, JamesDSP, MIUI Camera -->
-  <project path="vendor/ingres/addons" name="LED_ingres_for_Notifikasi_system" remote="devnoob" revision="addons" />
-  <!-- Ingres Parts + per-app CPU/GPU (single source used by the add-on packages) -->
-  <project path="packages/apps/IngresParts" name="Ingres_Parts" remote="devnoob" revision="main" />
   <project path="vendor/xiaomi/gamekey" name="android_vendor_xiaomi_gamekey" remote="devnoob" revision="master" />
   <!-- GameKeys submodule (the repo does not fetch git submodules) -->
   <project path="vendor/xiaomi/gamekey/third_party/cpp/evdev" name="android_external_libevdev" remote="devnoob" revision="lineage-22.2" />
