@@ -597,6 +597,280 @@
 			];
 			mi,mdss-dsi-round-corner-off-command-state = "dsi_lp_mode";
 		};
+			timing@2 {
+				qcom,mdss-dsi-cmd-mode;
+				qcom,mdss-dsi-panel-framerate = <90>;
+				qcom,mdss-dsi-panel-width = <1080>;
+				qcom,mdss-dsi-panel-height = <2400>;
+				qcom,mdss-dsi-h-front-porch = <16>;
+				qcom,mdss-dsi-h-back-porch = <16>;
+				qcom,mdss-dsi-h-pulse-width = <16>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-back-porch = <8>;
+				qcom,mdss-dsi-v-front-porch = <1226>;
+				qcom,mdss-dsi-v-pulse-width = <4>;
+				qcom,mdss-dsi-h-sync-pulse = <0>;
+				qcom,mdss-dsi-h-left-border = <0>;
+				qcom,mdss-dsi-h-right-border = <0>;
+				qcom,mdss-dsi-v-top-border = <0>;
+				qcom,mdss-dsi-v-bottom-border = <0>;
+				qcom,mdss-dsi-panel-clockrate = <1100000000>;
+				qcom,mdss-dsi-panel-jitter = <0x5 0x1>;
+				qcom,mdss-mdp-transfer-time-us = <6800>;
+				qcom,mdss-dsi-on-command = [
+					/* enter aod with no black */
+					39 00 00 00 00 00 05 FF AA 55 A5 80
+					15 00 00 00 00 00 02 6F 61
+					15 00 00 00 00 00 02 F3 80
+					/* VESA ON */
+					15 00 00 00 00 00 02 90 01
+					/* VESA Edition */
+					39 00 00 00 00 00 13 91
+						AB 28 00 0C C2 00 03 1C 01 7E 00 0F 08 BB 04 3D
+						10 F0
+					15 00 00 00 00 00 02 03 01
+					15 00 00 00 00 00 02 2C 00
+					/* TE ON */
+					15 00 00 00 00 00 02 35 00
+					/* BACKLIGHT ON */
+					15 00 00 00 00 00 02 53 20
+					39 00 00 00 00 00 05 51 00 00 00 00
+					/* CASET/RASET */
+					39 00 00 00 00 00 05 2A 00 00 04 37
+					39 00 00 00 00 00 05 2B 00 00 09 5F
+					/* BETA 90 Hz */
+					39 00 00 00 00 00 06 F0 55 AA 52 08 00
+					15 00 00 00 00 00 02 6F 0A
+					15 00 00 00 00 00 02 C0 01
+					15 00 00 00 00 00 02 2F 03
+					/* OSC calibration */
+					39 00 00 00 00 00 06 F0 55 AA 52 08 01
+					39 00 00 00 00 00 08 C3 9B 01 94 D0 22 02 00
+					/* round on */
+					39 00 00 00 00 00 06 F0 55 AA 52 08 07
+					39 00 00 00 00 00 03 C0 05 02
+					/*ESD Error flag  Active high*/
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					39 00 00 40 00 00 02 6F 05
+					39 00 00 00 00 00 02 BE 08
+					/* fix cts 120hz failed */
+					39 00 00 00 00 00 06 F0 55 AA 52 08 00
+					39 00 00 00 00 00 03 BA 01 B1
+					39 00 00 00 00 00 02 6F 08
+					39 00 00 00 00 00 03 BA 01 B1
+					39 00 00 00 00 00 03 BB 01 B1
+					/* VBP & VFP */
+					39 00 00 00 00 00 05 3B 00 14 00 1C
+					/* Sleep Out */
+					05 00 00 00 50 00 02 11 00
+					/* Display On */
+					05 00 00 00 00 00 02 29 00
+				];
+
+				qcom,mdss-dsi-off-command = [
+					05 00 00 00 00 00 02 28 00
+					05 00 00 00 64 00 02 10 00
+				];
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+
+				qcom,mdss-dsi-timing-switch-command = [
+					/* BETA 90 Hz */
+					39 00 00 00 00 00 02 2F 03
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					39 00 00 40 00 00 02 6F 0A
+					39 00 00 40 00 00 02 C0 01
+					39 00 00 40 00 00 06 F0 55 AA 52 08 02
+					39 00 00 40 00 00 02 CC 30
+					39 00 00 00 0A 00 02 CE 01
+					/* 90 Hz cmd */
+					39 00 00 00 00 00 06 F0 55 AA 52 08 02
+					39 00 00 00 00 00 02 CC 00
+				];
+				qcom,mdss-dsi-timing-switch-command-state = "dsi_hs_mode";
+
+				qcom,mdss-dsi-nolp-command = [
+					39 00 00 00 00 00 06 F0 55 AA 52 08 00
+					39 00 00 40 00 00 02 B2 18
+					39 00 00 00 00 00 02 65 00
+					39 00 00 40 22 00 02 38 00
+					/* BETA 90 Hz */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					39 00 00 40 00 00 02 6F 0A
+					39 00 00 40 00 00 02 C0 01
+					39 00 00 00 00 00 02 2F 03
+				];
+				qcom,mdss-dsi-nolp-command-state = "dsi_lp_mode";
+
+				qcom,compression-mode = "dsc";
+				qcom,mdss-dsc-version = <0x11>;
+				qcom,mdss-dsc-scr-version = <0x0>;
+				qcom,mdss-dsc-slice-height = <12>;
+				qcom,mdss-dsc-slice-width = <1080>;
+				qcom,mdss-dsc-slice-per-pkt = <1>;
+				qcom,mdss-dsc-bit-per-component = <10>;
+				qcom,mdss-dsc-bit-per-pixel = <8>;
+				qcom,mdss-dsc-block-prediction-enable;
+			};
+		timing@2{ /* BETA 90 hz */
+			/*<flat on gamma, flat off gamma>*/
+			mi,mdss-flat-status-control-gamma-cfg = <0x60 0x20>;
+
+			mi,mdss-dsi-dimmingon-command = [15 00 00 00 00 00 02 53 28];
+			mi,mdss-dsi-dimmingon-command-state = "dsi_hs_mode";
+			mi,mdss-dsi-dimmingoff-command = [15 00 00 00 00 00 02 53 20];
+			mi,mdss-dsi-dimmingoff-command-state = "dsi_hs_mode";
+
+			mi,mdss-dsi-hbm-on-command = [
+				39 00 00 00 00 00 05 51 0F FF 00 00];
+			mi,mdss-dsi-hbm-on-command-state = "dsi_lp_mode";
+			mi,mdss-dsi-hbm-off-command = [
+				39 00 00 00 00 00 05 51 07 FF 00 00];
+			mi,mdss-dsi-hbm-off-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-switch-page-command = [
+				/* switch page, last byte is page config */
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+			];
+			/* <mipi_address  update_index  update_length> */
+			mi,mdss-dsi-switch-page-command-update = <0xF0 0 5>;
+			mi,mdss-dsi-switch-page-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-flat-mode-read-pre-command = [
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 00 00 00 02 6F 3F
+			];
+			mi,mdss-dsi-flat-mode-read-pre-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-flat-mode-on-command = [
+				/* BETA 90 Hz (inherited from 120 Hz, needs validation) gir cmd_1,need sync te*/
+				39 00 00 60 00 00 02 2F 03
+				39 00 00 60 00 00 06 F0 55 AA 52 08 00
+				39 00 00 60 00 00 02 6F 0A
+				39 00 00 60 00 00 02 C0 60
+				39 00 00 60 00 00 06 F0 55 AA 52 08 02
+				39 00 00 60 00 00 02 CC 30
+				39 00 00 60 00 00 02 CE 01
+				39 00 00 60 00 00 06 F0 55 AA 52 08 08
+				39 00 00 60 00 00 02 6F 07
+				39 00 00 20 08 00 05 B9 00 00 00 00
+			];
+			/* <mipi_address  update_index  update_length> */
+			mi,mdss-dsi-flat-mode-on-command-update = <0xB9 9 4>;
+
+			mi,mdss-dsi-flat-mode-on-sec-command = [
+				/* BETA 90 Hz (inherited from 120 Hz, needs validation) gir cmd_2*/
+				39 00 00 00 00 00 06 F0 55 AA 52 08 02
+				39 00 00 00 00 00 02 CC 00
+			];
+			mi,mdss-dsi-flat-mode-on-command-state = "dsi_hs_mode";
+			mi,mdss-dsi-flat-mode-on-sec-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-flat-mode-off-read-pre-command = [
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 00 00 00 02 6F 48
+			];
+			mi,mdss-dsi-flat-mode-off-read-pre-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-flat-mode-off-command = [
+				/* BETA 90 Hz (inherited from 120 Hz, needs validation) gir cmd_1,need sync te*/
+				39 00 00 60 00 00 02 2F 03
+				39 00 00 60 00 00 06 F0 55 AA 52 08 00
+				39 00 00 60 00 00 02 6F 0A
+				39 00 00 60 00 00 02 C0 20
+				39 00 00 60 00 00 06 F0 55 AA 52 08 02
+				39 00 00 60 00 00 02 CC 30
+				39 00 00 60 00 00 02 CE 01
+				39 00 00 60 00 00 06 F0 55 AA 52 08 08
+				39 00 00 60 00 00 02 6F 07
+				39 00 00 20 08 00 05 B9 00 00 00 00
+			];
+			/* <mipi_address  update_index  update_length> */
+			mi,mdss-dsi-flat-mode-off-command-update = <0xB9 9 4>;
+
+			mi,mdss-dsi-flat-mode-off-sec-command = [
+				/* BETA 90 Hz (inherited from 120 Hz, needs validation) gir cmd_2*/
+				39 00 00 00 00 00 06 F0 55 AA 52 08 02
+				39 00 00 00 00 00 02 CC 00
+			];
+			mi,mdss-dsi-flat-mode-off-command-state = "dsi_hs_mode";
+			mi,mdss-dsi-flat-mode-off-sec-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-doze-hbm-command = [
+				/* 60 Hz */
+				39 00 00 60 00 00 02 2F 01
+				39 00 00 60 00 00 02 26 01
+				39 00 00 60 00 00 06 F0 55 AA 52 08 00
+				39 00 00 60 00 00 02 B2 08
+				39 00 00 60 00 00 05 51 00 00 0F FF
+				39 00 00 60 00 00 01 39
+				39 00 00 20 00 00 02 65 01
+			];
+			mi,mdss-dsi-doze-hbm-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-doze-lbm-command = [
+				/* 60 Hz */
+				39 00 00 60 00 00 02 2F 01
+				39 00 00 60 00 00 02 26 01
+				39 00 00 60 00 00 06 F0 55 AA 52 08 00
+				39 00 00 60 00 00 02 B2 08
+				39 00 00 60 00 00 05 51 00 00 01 55
+				39 00 00 60 00 00 01 39
+				39 00 00 20 00 00 02 65 01
+			];
+			mi,mdss-dsi-doze-lbm-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-doze-hbm-nolp-command = [
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 40 00 00 02 B2 18
+				39 00 00 00 00 00 05 51 00 00 0F FF
+				39 00 00 00 00 00 02 65 00
+				39 00 00 00 07 00 01 38
+				/* 90 Hz */
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 40 00 00 02 6F 0A
+				39 00 00 40 00 00 02 C0 20
+				39 00 00 00 00 00 02 2F 03
+			];
+			mi,mdss-dsi-doze-hbm-nolp-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-doze-lbm-nolp-command = [
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 40 00 00 02 B2 18
+				39 00 00 00 00 00 05 51 00 00 0F FF
+				39 00 00 00 00 00 02 65 00
+				39 00 00 00 07 00 01 38
+				/* 90 Hz */
+				39 00 00 00 00 00 06 F0 55 AA 52 08 00
+				39 00 00 40 00 00 02 6F 0A
+				39 00 00 40 00 00 02 C0 20
+				39 00 00 00 00 00 02 2F 03
+			];
+			mi,mdss-dsi-doze-lbm-nolp-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-doze-to-off-command = [
+				39 00 00 40 00 00 06 F0 55 AA 52 08 01
+				39 00 00 00 00 00 02 CE 0C
+				39 00 00 40 00 00 02 28 00
+				39 00 00 00 AA 00 02 10 00
+			];
+			mi,mdss-dsi-doze-to-off-command-state = "dsi_lp_mode";
+
+			mi,mdss-dsi-round-corner-on-command = [
+				/* Page 07 */
+				39 00 00 00 00 00 06 F0 55 AA 52 08 07
+				/* Round on */
+				39 00 00 00 00 00 03 C0 05 02
+			];
+			mi,mdss-dsi-round-corner-on-command-state = "dsi_lp_mode";
+			mi,mdss-dsi-round-corner-off-command = [
+				/* Page 07 */
+				39 00 00 00 00 00 06 F0 55 AA 52 08 07
+				/* Round off */
+				39 00 00 00 00 00 03 C0 00 02
+			];
+			mi,mdss-dsi-round-corner-off-command-state = "dsi_lp_mode";
+		};
 
 	};
 };
