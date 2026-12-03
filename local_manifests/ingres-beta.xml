@@ -5,6 +5,7 @@
 -->
 <manifest>
   <remote name="devnoob" fetch="https://github.com/devnoobmtk" />
+  <remote name="gurinbone" fetch="https://github.com/Gurinbone" />
 
   <!-- Device // ingres (our fork) -->
   <project name="android_device_xiaomi_ingres" path="device/xiaomi/ingres" remote="devnoob" revision="lineage-24.0" />
@@ -25,7 +26,7 @@
   <!-- Kernel device tree (our fork, normal 5.10 kernel branch) -->
   <project name="android_kernel_xiaomi_sm8450-devicetrees" path="kernel/xiaomi/sm8450-devicetrees" remote="devnoob" revision="beta/90hz" clone-depth="1" />
 
-  <!-- MIUI Camera only -->
-  <project path="vendor/xiaomi/miuicamera-ingres" name="android_vendor_xiaomi_miuicamera-ingres" remote="devnoob" revision="lineage-23.2" clone-depth="1" />
-  <project path="device/xiaomi/miuicamera-ingres" name="android_device_xiaomi_miuicamera-ingres" remote="devnoob" revision="A17" />
+  <!-- MIUI Camera only (kept at upstream) -->
+  <project path="vendor/xiaomi/miuicamera-ingres" name="android_vendor_xiaomi_miuicamera-ingres" remote="gurinbone" revision="lineage-23.2" clone-depth="1" />
+  <project path="device/xiaomi/miuicamera-ingres" name="android_device_xiaomi_miuicamera-ingres" remote="gurinbone" revision="A17" />
 </manifest>
