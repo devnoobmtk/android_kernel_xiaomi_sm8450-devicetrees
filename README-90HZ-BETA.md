@@ -41,6 +41,17 @@ still need validation.
 4. If anything looks wrong, go back to `lineage-24.0` — no partition is rewritten by
    `fastboot boot`.
 
+## About the GitHub "ahead/behind" banner
+
+GitHub compares the selected branch against the parent repository's **default**
+branch, which is `kingD2N/...:lineage-24.0-6.6` (the 6.6 beta kernel line). That is
+why the page shows thousands of commits ahead/behind. It does **not** mean this
+branch was built on 6.6.
+
+This branch is based on `lineage-24.0` (the normal 5.10 kernel line): merge base
+`ce458b80`, exactly **3 commits ahead and 0 behind** this fork's `lineage-24.0`,
+with only the 90 Hz timing, its local manifest and this document changed.
+
 ## Rollback
 
 Use the `lineage-24.0` branch of this repository. The beta is opt-in only.
